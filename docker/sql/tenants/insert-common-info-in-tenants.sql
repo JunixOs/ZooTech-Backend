@@ -262,7 +262,12 @@ BEGIN TRY
     SELECT v.code, v.nombre, v.descripcion
     FROM (VALUES
         (N'EN_ESPERA', N'En Espera', N'Esperando resultado de fecundación'),
-        (N'GESTANTE', N'Gestante', N'Vacuno en período de gestación'),
+        (N'EN_GESTACION', N'En Gestación', N'Vacuno en período de gestación'),
+	(N'FALLIDA' , N'Fallida' , N'Fecundación fallida'),
+	(N'GESTANTE' , N'Gestante' , N'Vacuno gestante'),
+	(N'CONFIRMADA' , N'Confirmada' , N'Fecundación confirmada'),
+	(N'PENDIENTE' , N'Pendiente' , N'Fecundación pendiente'),
+	(N'EN_PROCESO' , N'En Proceso' , N'Fecundación todavia en proceso'),
         (N'VACIA', N'Vacía', N'Vacuno sin gestación activa')
     ) AS v (code, nombre, descripcion)
     WHERE NOT EXISTS (SELECT 1 FROM dbo.cat_estado_fecundacion_vacuno t WHERE t.code = v.code);
