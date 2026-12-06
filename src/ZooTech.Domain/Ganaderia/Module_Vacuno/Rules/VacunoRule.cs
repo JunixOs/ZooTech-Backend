@@ -3,8 +3,8 @@ namespace ZooTech.Domain.Ganaderia.Module_Vacuno.Rules;
 public static class VacunoRule
 {
     public static void ValidarIdPersistido(long id)
-    {
-        if (id <= 0)
+    {   
+        if (id < 0)
             throw new ArgumentException("El ID persistido del vacuno debe ser mayor a 0.");
     }
 
