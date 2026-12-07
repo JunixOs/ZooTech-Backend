@@ -136,5 +136,6 @@ public sealed class CreateVacunoInteractor : ICreateVacunoInputPort
         settings.ValidateInput(command.ColorCode, "colorCode");
         settings.ValidateInput(command.SexoCode, "sexoCode");
         settings.ValidateObservaciones(command.Observaciones);
+        settings.ValidateFechaNacimiento(command.FechaNacimiento);
     }
 }

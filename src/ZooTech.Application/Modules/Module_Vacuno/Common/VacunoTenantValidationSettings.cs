@@ -70,6 +70,18 @@ internal sealed record VacunoTenantValidationSettings(
                 $"Las observaciones no pueden superar las {ObservacionesMaxWords} palabras.");
     }
 
+    public void ValidateFechaNacimiento(DateOnly? fechaNacimiento)
+    {
+        var hoy = DateOnly.FromDateTime(DateTime.UtcNow);
+        if(fechaNacimiento > hoy)
+        {
+            ThrowValidation(
+                "fechaNacimiento",
+                "VACUNO-FECHA_NACIMIENTO-INVALID",
+                $"La fecha de nacimiento no puede estar situada en el futuro.");
+        }
+    }
+
     private static void ThrowValidation(string field, string code, string message)
         => throw VacunoValidationErrorDetails.CreateException(field, code, message);
 }
