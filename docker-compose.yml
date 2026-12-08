@@ -252,7 +252,7 @@ services:
   # ==========================================================================
 
   zootech-cache-garnet:
-    image: ghcr.io/microsoft/garnet:latest
+    image: ghcr.io/microsoft/garnet:2.2.8
     container_name: zootech-cache-garnet
     ports:
       - "6379"
