@@ -33,6 +33,7 @@ dotnet ZooTech.DataSeeder.dll \
       --granjas "$ZOOTECH_TENANT_1_GRANJAS_NUMBER" \
       --vacunos "$ZOOTECH_TENANT_1_VACUNOS_NUMBER" \
       --dias-ordenio "$ZOOTECH_TENANT_1_DIAS_ORDENIO_NUMBER" \
+      --dias-celo "$ZOOTECH_TENANT_1_DIAS_CELO" \
       --seed "$ZOOTECH_TENANT_1_SEED_NUMBER"
 
 
@@ -48,6 +49,7 @@ dotnet ZooTech.DataSeeder.dll \
       --granjas "$ZOOTECH_TENANT_2_GRANJAS_NUMBER" \
       --vacunos "$ZOOTECH_TENANT_2_VACUNOS_NUMBER" \
       --dias-ordenio "$ZOOTECH_TENANT_2_DIAS_ORDENIO_NUMBER" \
+      --dias-celo "$ZOOTECH_TENANT_2_DIAS_CELO" \
       --seed "$ZOOTECH_TENANT_2_SEED_NUMBER"
 
 
@@ -63,4 +65,5 @@ dotnet ZooTech.DataSeeder.dll \
       --granjas "$ZOOTECH_TENANT_3_GRANJAS_NUMBER" \
       --vacunos "$ZOOTECH_TENANT_3_VACUNOS_NUMBER" \
       --dias-ordenio "$ZOOTECH_TENANT_3_DIAS_ORDENIO_NUMBER" \
+      --dias-celo "$ZOOTECH_TENANT_3_DIAS_CELO" \
       --seed "$ZOOTECH_TENANT_3_SEED_NUMBER"

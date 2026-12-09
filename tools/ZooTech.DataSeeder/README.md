@@ -55,6 +55,9 @@ depende de ellos) — nunca catálogos.
 | vacuno_adquisicion           | 1 fila por vacuno (misma oleada que `vacuno`); `precio_compra`/`proveedor` solo si `tipo_adquisicion_code = 'COMPRA'` |
 | vacuno_utilizacion_historial | 1 fila inicial por vacuno (misma oleada que `vacuno`)             |
 | ordenio                      | por cada vaca hembra adulta, ~1 registro/día durante `--dias-ordenio` (default 180), con ~15% de huecos realistas |
+| celo_registro                | por cada hembra con edad de primer celo (~15 meses), ciclos de `dias_ciclo_estandar` ± `dias_tolerancia_posterior` (leídos de `celo_configuracion`) durante `--dias-celo` (default 180); ~15% de hembras sin celos y ~10% de ciclos saltados |
+| celo_registro_caracteristica | 1 a 3 características distintas por celo, tomadas de `cat_caracteristica_celo` |
+| celo_registro_caracteristica_libre | descripción libre en ~15% de los celos |
 | triaje                       | por cada vacuno, 1 control de peso cada ~30 días desde su nacimiento (o el último año) |
 
 Con los valores por defecto (5000 vacunos, 180 días de ordeño) esto ya genera
@@ -69,10 +72,10 @@ El patrón es siempre el mismo (ver cualquier archivo en `Seeding/`):
 3. Llenarlo iterando sobre la lista de `vacunos` (o lo que corresponda).
 4. `conn.BulkInsert("tabla", table);`
 
-Tablas naturales para extender con el mismo patrón: `celo_registro` (+ 
-`celo_registro_caracteristica`, `celo_estado_vacuno`), `fecundacion` (+
-`fecundacion_cria`), `incidente_vacuno`, `periodo_sequia`,
-`vacuno_estado_historial`.
+Tablas naturales para extender con el mismo patrón: `fecundacion` (+
+`fecundacion_cria`), `incidente_vacuno`, `periodo_sequia`, `vacuno_estado_historial`.
+(`celo_estado_vacuno` ya no es tabla: es la vista `v_celo_estado_vacuno`, que se
+calcula sola a partir de `celo_registro`.)
 
 ## Uso local
 
@@ -80,7 +83,7 @@ Tablas naturales para extender con el mismo patrón: `celo_registro` (+
 dotnet restore
 dotnet run -- \
   --conn "Server=localhost,1433;Database=ZooTech_AltoHuallaga_Db;User Id=sa;Password=TuPasswordFuerte1;TrustServerCertificate=True" \
-  --usuarios 15 --granjas 6 --vacunos 8000 --dias-ordenio 365 --seed 42
+  --usuarios 15 --granjas 6 --vacunos 8000 --dias-ordenio 365 --dias-celo 365 --seed 42
 ```
 
 ## Uso contra el SQL Server del docker-compose
